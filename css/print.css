@@ -1,0 +1,181 @@
+/* ==========================================================================
+   FreshFlip — One-Page A4 Print Stylesheet
+   Forces clean light colors, hides navigation & controls, and fits the
+   executive Summary sheet onto exactly ONE A4 portrait page.
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 9mm 10mm;
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f6f8fa;
+    --surface-3: #edf2f7;
+    --text: #0f172a;
+    --text-muted: #334155;
+    --text-subtle: #475569;
+    --border: #cbd5e1;
+    --border-strong: #94a3b8;
+    --navy: #0f2942;
+    --navy-2: #163a5c;
+    --navy-3: #1e4b75;
+    --green: #0f8a55;
+    --green-bright: #16a36b;
+    --green-soft: #e6f7ef;
+    --green-border: #86efac;
+    --green-ink: #065f3a;
+    --amber-soft: #fef3c7;
+    --amber-border: #fcd34d;
+    --amber-ink: #92400e;
+    --red-soft: #fee2e2;
+    --red-border: #fca5a5;
+    --red-ink: #991b1b;
+    --blue-soft: #dbeafe;
+    --blue-ink: #1e40af;
+    --chart-grid: #e2e8f0;
+    --chart-axis: #334155;
+    --chart-revenue: #0f8a55;
+    --chart-total: #0f2942;
+    --chart-fixed: #64748b;
+    --chart-loss: rgba(185, 28, 28, 0.12);
+    --chart-profit: rgba(15, 138, 85, 0.14);
+    --chart-comp: #1e4b75;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 9.2pt !important;
+    line-height: 1.32 !important;
+    overflow: visible !important;
+  }
+
+  /* Hide app chrome, navigation, buttons, modals, toast, non-summary views */
+  .app-header,
+  .tab-bar,
+  .app-footer,
+  .skip-link,
+  .toast,
+  .modal-backdrop,
+  .no-print,
+  #view-dashboard,
+  #view-ideas,
+  #view-scorecard,
+  #view-stages,
+  #view-pricing,
+  #view-checklist,
+  #view-breakeven,
+  #view-distribution,
+  #view-summary .view-header {
+    display: none !important;
+  }
+
+  .app-main {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Always display Summary when printing regardless of active tab */
+  #view-summary {
+    display: block !important;
+    animation: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .summary-sheet {
+    border: 1.2pt solid #cbd5e1 !important;
+    border-radius: 6pt !important;
+    padding: 10pt 12pt !important;
+    box-shadow: none !important;
+    gap: 8pt !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .summary-banner {
+    padding-bottom: 7pt !important;
+    border-bottom: 2.2pt solid #0f2942 !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .summary-title {
+    font-size: 16pt !important;
+  }
+
+  .summary-meta {
+    font-size: 7.8pt !important;
+  }
+
+  .summary-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 7pt !important;
+  }
+
+  .summary-box {
+    padding: 7pt 9pt !important;
+    gap: 4pt !important;
+    border-radius: 4pt !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .summary-box h3 {
+    font-size: 7.4pt !important;
+    padding-bottom: 3pt !important;
+  }
+
+  .summary-kv {
+    font-size: 8pt !important;
+    gap: 2.5pt 8pt !important;
+  }
+
+  .summary-mini-chart {
+    padding: 3pt !important;
+  }
+
+  .summary-mini-chart svg {
+    max-height: 122pt !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .comp-bar-track {
+    height: 12pt !important;
+  }
+
+  .progress-track {
+    height: 7pt !important;
+  }
+
+  .summary-stage-dot {
+    height: 6pt !important;
+  }
+
+  .summary-footer {
+    padding-top: 5pt !important;
+    font-size: 7.4pt !important;
+  }
+
+  .badge {
+    padding: 1.5pt 6pt !important;
+    font-size: 7.2pt !important;
+  }
+}

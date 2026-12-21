@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="FreshFlip — a product planning and pricing tool that takes one new product from idea to market: ideas, weighted scorecard, NPD stages, pricing calculator, break-even chart, distribution picker and a one-page printable summary.">
+  <meta name="theme-color" content="#0f2942">
+  <title>FreshFlip · Product Planning &amp; Pricing Tool</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%230f2942'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%2316a36b'/%3E%3Cpath d='M16 10v6l4 2.4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a class="brand" href="#dashboard" id="brandLink" aria-label="FreshFlip Product Planner — go to Dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="34" height="34" focusable="false">
+              <rect x="1" y="1" width="30" height="30" rx="9" fill="#0f8a55"/>
+              <circle cx="15" cy="17.5" r="9" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+              <path d="M15 12.5v5l3.2 2" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19.5 4.5c3.4.2 5.8 1.6 7 4-3 .6-5.4-.8-7-4z" fill="#a7f3d0"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">FreshFlip</span>
+            <span class="brand-sub">Product Planning &amp; Pricing Tool</span>
+          </span>
+        </a>
+        <span id="savedIndicator" class="saved-pill" role="status" aria-live="polite">Saved ✓</span>
+      </div>
+
+      <div class="header-actions" role="group" aria-label="Data and print actions">
+        <button type="button" class="btn btn-header" id="btnExport" title="Download all plan data as a JSON file">
+          <span class="btn-icon" data-icon="download" aria-hidden="true"></span><span>Export</span>
+        </button>
+        <button type="button" class="btn btn-header" id="btnImport" title="Import plan data from a JSON file">
+          <span class="btn-icon" data-icon="upload" aria-hidden="true"></span><span>Import</span>
+        </button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button type="button" class="btn btn-header" id="btnReset" title="Reset all data to the FreshFlip sample plan">
+          <span class="btn-icon" data-icon="refresh" aria-hidden="true"></span><span>Reset</span>
+        </button>
+        <button type="button" class="btn btn-header btn-header-accent" id="btnPrint" title="Print or save the summary as a one-page PDF">
+          <span class="btn-icon" data-icon="printer" aria-hidden="true"></span><span>Print</span>
+        </button>
+      </div>
+
+      <nav class="tab-bar" id="tabBar" role="tablist" aria-label="Planner sections"></nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <section class="view" id="view-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="-1"></section>
+    <section class="view" id="view-ideas" role="tabpanel" aria-labelledby="tab-ideas" tabindex="-1" hidden></section>
+    <section class="view" id="view-scorecard" role="tabpanel" aria-labelledby="tab-scorecard" tabindex="-1" hidden></section>
+    <section class="view" id="view-stages" role="tabpanel" aria-labelledby="tab-stages" tabindex="-1" hidden></section>
+    <section class="view" id="view-pricing" role="tabpanel" aria-labelledby="tab-pricing" tabindex="-1" hidden></section>
+    <section class="view" id="view-checklist" role="tabpanel" aria-labelledby="tab-checklist" tabindex="-1" hidden></section>
+    <section class="view" id="view-breakeven" role="tabpanel" aria-labelledby="tab-breakeven" tabindex="-1" hidden></section>
+    <section class="view" id="view-distribution" role="tabpanel" aria-labelledby="tab-distribution" tabindex="-1" hidden></section>
+    <section class="view" id="view-summary" role="tabpanel" aria-labelledby="tab-summary" tabindex="-1" hidden></section>
+
+    <footer class="app-footer no-print">
+      <p>FreshFlip · Product Planning &amp; Pricing Tool — everything is saved in this browser only.</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-warning">This planner needs JavaScript enabled to run. Please enable JavaScript and reload the page.</div>
+  </noscript>
+
+  <script src="js/state.js"></script>
+  <script src="js/ideas.js"></script>
+  <script src="js/scorecard.js"></script>
+  <script src="js/stages.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/checklist.js"></script>
+  <script src="js/breakeven.js"></script>
+  <script src="js/distribution.js"></script>
+  <script src="js/summary.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
