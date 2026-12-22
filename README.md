@@ -2,8 +2,8 @@
 
 A polished, offline-first static web app that takes **one new product** from raw idea to launch-ready pricing and distribution strategy — built for **Innovation & Entrepreneurship (Assignment 2 of 3)**.
 
-- **Live Demo:** `https://f2024408145-ayesh.github.io/freshflip-product-planner/` 
-- **Repository:** `https://github.com/f2024408145-ayesh/freshflip-product-planner`
+- **Live Demo:** https://f2024408145-ayesh.github.io/freshflip-product-planner/
+- **Repository:** https://github.com/f2024408145-ayesh/freshflip-product-planner
 ---
 
 ## Screenshots
